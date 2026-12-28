@@ -2,7 +2,7 @@
 import type { Message } from '../types';
 
 export type ChatOptions = {
-  model: string;
+  model: options.model,
   temperature: number;
   systemPrompt: string;
   signal?: AbortSignal;
