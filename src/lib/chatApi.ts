@@ -2,7 +2,7 @@
 import type { Message } from '../types';
 
 export type ChatOptions = {
-  model: options.model,
+  model: string;
   temperature: number;
   systemPrompt: string;
   signal?: AbortSignal;
@@ -17,6 +17,7 @@ export async function sendMessage(messages: Message[], options: ChatOptions): Pr
     },
     signal: options.signal,
     body: JSON.stringify({
+      model: options.model,
       temperature: options.temperature,
       system: options.systemPrompt,
       messages: messages.filter((m) => !m.error && m.content).map((m) => ({ role: m.role, content: m.content })),
