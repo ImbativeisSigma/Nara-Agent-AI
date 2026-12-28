@@ -8,7 +8,7 @@ export async function POST(request: Request): Promise<Response> {
     return new Response('Password salah', { status: 401 });
   }
 
-  const { messages, temperature, system } = await request.json();
+  const { messages, temperature, system, model } = await request.json();
   const upstream = await fetch('https://miawrouter.my.id/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${MIAW_API_KEY}` },
