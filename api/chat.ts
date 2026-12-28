@@ -9,7 +9,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const { messages, temperature, system, model } = await request.json();
-  console.log('ada gambar:', JSON.stringify(messages).includes('image_url'));
+  return new Response('ada gambar: ' + JSON.stringify(messages).includes('image_url'));
   const upstream = await fetch('https://miawrouter.my.id/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${MIAW_API_KEY}` },
