@@ -1,0 +1,213 @@
+@import 'tailwindcss';
+@config "../tailwind.config.js";
+
+:root {
+  color-scheme: light;
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --muted: #f1efe9;
+  --ink: #1f1e1d;
+  --subtle: #6f6c66;
+  --line: #e8e6e1;
+  --accent: #d97757;
+  --accent-hover: #c4633f;
+  --on-accent: #ffffff;
+  --danger: #b3362b;
+  --success: #3d7a4e;
+  --overlay: rgb(31 30 29 / 0.4);
+  --syn-comment: #8a877f;
+  --syn-keyword: #a8482a;
+  --syn-string: #47703a;
+  --syn-number: #8a5a00;
+  --syn-function: #2f5f99;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #1f1e1d;
+  --surface: #2a2927;
+  --muted: #353431;
+  --ink: #eeece6;
+  --subtle: #a5a29a;
+  --line: #3d3b37;
+  --accent-hover: #e48a6c;
+  --danger: #ef8479;
+  --success: #85c293;
+  --overlay: rgb(0 0 0 / 0.6);
+  --syn-comment: #8f8c84;
+  --syn-keyword: #e59a80;
+  --syn-string: #a9c98f;
+  --syn-number: #e0b366;
+  --syn-function: #93b8e6;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    line-height: 1.6;
+  }
+  * {
+    border-color: var(--line);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Markdown */
+.prose-chat > * + * {
+  margin-top: 0.75rem;
+}
+.prose-chat > :first-child {
+  margin-top: 0;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3,
+.prose-chat h4 {
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.25rem;
+}
+.prose-chat h1 {
+  font-size: 1.4rem;
+}
+.prose-chat h2 {
+  font-size: 1.2rem;
+}
+.prose-chat h3 {
+  font-size: 1.05rem;
+}
+.prose-chat ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+.prose-chat ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.prose-chat li.task-list-item {
+  list-style: none;
+}
+.prose-chat blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.9rem;
+  color: var(--subtle);
+}
+.prose-chat a {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+.prose-chat hr {
+  border-top-width: 1px;
+}
+.prose-chat img {
+  max-width: 100%;
+}
+.prose-chat table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.prose-chat th,
+.prose-chat td {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.7rem;
+  text-align: left;
+}
+.prose-chat th {
+  background: var(--muted);
+  font-weight: 600;
+}
+.prose-chat :not(pre) > code {
+  background: var(--muted);
+  border-radius: 5px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.875em;
+}
+
+/* Syntax highlighting (Prism token classes) */
+.code-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.token.comment,
+.token.prolog {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+.token.keyword,
+.token.tag,
+.token.selector {
+  color: var(--syn-keyword);
+}
+.token.string,
+.token.attr-value,
+.token.char {
+  color: var(--syn-string);
+}
+.token.number,
+.token.boolean,
+.token.constant {
+  color: var(--syn-number);
+}
+.token.function,
+.token.class-name,
+.token.attr-name,
+.token.property {
+  color: var(--syn-function);
+}
+
+/* Streaming cursor, diletakkan setelah blok teks terakhir */
+.streaming > :last-child:not(pre, ul, ol)::after,
+.streaming > :is(ul, ol):last-child > li:last-child::after {
+  content: '';
+  display: inline-block;
+  width: 0.5ch;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes bounce-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: bounce-dot 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
