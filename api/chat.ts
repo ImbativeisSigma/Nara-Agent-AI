@@ -14,7 +14,7 @@ export async function POST(request: Request): Promise<Response> {
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${MIAW_API_KEY}` },
     signal: request.signal,
     body: JSON.stringify({
-      model: 'glm-5.3-flash',
+      model: !model || model.startsWith('Agent ') ? 'subq-savant-1.4-jailbreak' : model,
       temperature,
       stream: true,
       messages: system ? [{ role: 'system', content: system }, ...messages] : messages,
