@@ -1,4 +1,4 @@
-# Imbativeiss — Personal Agent Chat UI
+# Nara — Personal Agent Chat UI
 
 React + Vite + TypeScript + Tailwind v4, dengan mock backend streaming.
 
