@@ -1,7 +1,7 @@
 import type { Conversation } from '../types';
 
 export const AGENT_NAME = 'Nara';
-export const MODELS = ['Agent Pro', 'Agent Fast', 'Agent Vision'];
+export const MODELS = ['glm-5.3-flash', 'deepseek-v4.1-flash-1214', 'deepseek-v4.1-flash', 'deepseek-v4-1-flash-1214-uncensored', 'deepseek-v4-1-flash-1214-abliterated', 'glm-5-3-flash-uncensored', 'deepseek-v4-flash', 'gpt-6-luna', 'sensenova-6-9-flash', 'minimax-m3', 'minimax-m3-1-flash', 'muse-spark-1-3-contributor', 'gpt-6.3-astra', 'kimi-k2.8', 'mimo-v2.6-flash', 'subq-savant-1.4-jailbreak', 'beam-1m'];
 
 export const uid = (): string =>
   // randomUUID hanya ada di secure context (https / localhost)
